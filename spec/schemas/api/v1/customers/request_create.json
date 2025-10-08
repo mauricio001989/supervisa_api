@@ -1,0 +1,61 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Create User Payload (Flexible)",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "example": "user2@gmail.com"
+        },
+        "address": {
+          "type": "string",
+          "example": "medellin locale"
+        },
+        "name": {
+          "type": "string",
+          "example": "juan"
+        }
+      },
+      "required": ["email", "address", "name"],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "example": "user2@gmail.com"
+        },
+        "address": {
+          "type": "string",
+          "example": "medellin locale"
+        },
+        "name": {
+          "type": "string",
+          "example": "juan"
+        },
+        "password": {
+          "type": "string",
+          "minLength": 6,
+          "example": "M@o123"
+        },
+        "password_confirmation": {
+          "type": "string",
+          "minLength": 6,
+          "example": "M@o123"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin", "customer"],
+          "example": "admin"
+        }
+      },
+      "required": ["email", "address", "name"],
+      "additionalProperties": false
+    }
+  ]
+}

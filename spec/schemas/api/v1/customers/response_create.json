@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "User Response",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "integer",
+      "example": 34
+    },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "example": "user@gmail.com"
+    },
+    "name": {
+      "type": "string",
+      "example": "juan"
+    },
+    "address": {
+      "type": "string",
+      "example": "medellin locale"
+    }
+  },
+  "required": ["id", "email", "name", "address"],
+  "additionalProperties": false
+}

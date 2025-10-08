@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Users List",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "integer",
+        "example": 1
+      },
+      "email": {
+        "type": "string",
+        "format": "email",
+        "example": "admin@supervisa.com"
+      },
+      "name": {
+        "type": "string",
+        "example": "Melodie Mante"
+      },
+      "address": {
+        "type": "string",
+        "example": "5219 Tremblay Bridge, West Grayce, IN 90359"
+      }
+    },
+    "required": ["id", "email", "name", "address"],
+    "additionalProperties": false
+  }
+}

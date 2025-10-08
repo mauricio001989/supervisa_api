@@ -8,6 +8,7 @@ Rswag::Ui.configure do |c|
   # correspond to the relative paths for those endpoints.
 
   c.openapi_endpoint '/api-docs/auth/swagger.json', 'Login API V1 Docs'
+  c.openapi_endpoint '/api-docs/api/v1/customers/swagger.json', 'Customers API V1 Docs'
 
   # Add Basic Auth in case your API is private
   # c.basic_auth_enabled = true

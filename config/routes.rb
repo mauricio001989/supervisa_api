@@ -8,5 +8,11 @@ Rails.application.routes.draw do
     sessions: 'auth/sessions'
   }
 
+  namespace :api do
+    namespace :v1, defaults: { format: :json } do
+      resources :customers, only: %i[index create]
+    end
+  end
+
   get "up" => "rails/health#show", as: :rails_health_check
 end

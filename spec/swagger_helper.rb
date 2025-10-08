@@ -25,6 +25,17 @@ RSpec.configure do |config|
       servers: [
         { url: 'http://localhost:3000' }
       ]
+    },
+    'api/v1/customers/swagger.json' => {
+      openapi: '3.0.1',
+      info: {
+        title: 'Store api v1',
+        version: 'api/v1'
+      },
+      paths: {},
+      servers: [
+        { url: 'http://localhost:3000' }
+      ]
     }
   }
 
