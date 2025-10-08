@@ -1,0 +1,29 @@
+---
+RSpec:
+  Enabled: true
+
+RSpec/MultipleExpectations:
+  Max: 4
+
+RSpec/NestedGroups:
+  Max: 4
+
+RSpec/MultipleMemoizedHelpers:
+  Max: 6
+
+RSpec/ContextWording:
+  Enabled: true
+
+RSpec/DescribeClass:
+  Enabled: true
+
+RSpec/VariableName:
+  AllowedPatterns:
+    - '^access-token$'
+    - '^X-Accept-Language$'
+
+RSpec/ItBehavesLike:
+  EnforcedStyle: it_behaves_like
+
+RSpec/EmptyExampleGroup:
+  Enabled: false
