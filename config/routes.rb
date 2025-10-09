@@ -12,6 +12,7 @@ Rails.application.routes.draw do
     namespace :v1, defaults: { format: :json } do
       resources :customers, only: %i[index create]
       resources :products, only: %i[index create]
+      resources :orders, only: %i[index create show]
     end
   end
 

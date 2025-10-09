@@ -1,0 +1,465 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Store api v1",
+    "version": "api/v1"
+  },
+  "paths": {
+    "/api/v1/orders": {
+      "get": {
+        "summary": "Index Order",
+        "tags": [
+          "Orders"
+        ],
+        "parameters": [
+          {
+            "name": "access-token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "client",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "uid",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "expiry",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Accept-Language",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "es"
+              ],
+              "default": "es"
+            }
+          },
+          {
+            "name": "items",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "ok",
+            "headers": {
+              "Current-Page": {
+                "type": "integer",
+                "description": "Index of the current page"
+              },
+              "Page-Limit": {
+                "type": "integer",
+                "description": "Maximum number of items per page"
+              },
+              "Total-Count": {
+                "type": "integer",
+                "description": "Total number of records"
+              },
+              "Total-Pages": {
+                "type": "integer",
+                "description": "Total number of available pages"
+              },
+              "access-token": {
+                "type": "string",
+                "description": "Authentication access token"
+              },
+              "client": {
+                "type": "string",
+                "description": "Client identifier"
+              },
+              "uid": {
+                "type": "string",
+                "description": "User unique identifier"
+              },
+              "expiry": {
+                "type": "string",
+                "description": "Token expiry timestamp"
+              },
+              "authorization": {
+                "type": "string",
+                "description": "Authorization bearer token"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "http://json-schema.org/draft-07/schema#",
+                  "title": "OrderCollectionResponse",
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer"
+                      },
+                      "total": {
+                        "type": "string",
+                        "example": "0.0"
+                      },
+                      "user": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "email": {
+                            "type": "string",
+                            "format": "email"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "address": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "email",
+                          "name",
+                          "address"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "order_items": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "quantity": {
+                              "type": "integer"
+                            },
+                            "produc_name": {
+                              "type": "string"
+                            },
+                            "unit_price": {
+                              "type": "string",
+                              "example": "0.0"
+                            },
+                            "subtotal": {
+                              "type": "string",
+                              "example": "0.0"
+                            }
+                          },
+                          "required": [
+                            "quantity",
+                            "produc_name",
+                            "unit_price",
+                            "subtotal"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "id",
+                      "total",
+                      "user",
+                      "order_items"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "http://json-schema.org/draft-07/schema#",
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": [
+                        "array",
+                        "object",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/orders/{id}": {
+      "get": {
+        "summary": "Show order",
+        "tags": [
+          "Orders"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "access-token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "client",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "uid",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "expiry",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Accept-Language",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "es"
+              ],
+              "default": "es"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "ok",
+            "headers": {
+              "access-token": {
+                "type": "string",
+                "description": "Authentication access token"
+              },
+              "client": {
+                "type": "string",
+                "description": "Client identifier"
+              },
+              "uid": {
+                "type": "string",
+                "description": "User unique identifier"
+              },
+              "expiry": {
+                "type": "string",
+                "description": "Token expiry timestamp"
+              },
+              "authorization": {
+                "type": "string",
+                "description": "Authorization bearer token"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "http://json-schema.org/draft-07/schema#",
+                  "title": "OrderResponse",
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "total": {
+                      "type": "string",
+                      "example": "0.0"
+                    },
+                    "user": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "email": {
+                          "type": "string",
+                          "format": "email"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "address": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "email",
+                        "name",
+                        "address"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "order_items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "quantity": {
+                            "type": "integer"
+                          },
+                          "produc_name": {
+                            "type": "string"
+                          },
+                          "unit_price": {
+                            "type": "string",
+                            "example": "0.0"
+                          },
+                          "subtotal": {
+                            "type": "string",
+                            "example": "0.0"
+                          }
+                        },
+                        "required": [
+                          "quantity",
+                          "produc_name",
+                          "unit_price",
+                          "subtotal"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "total",
+                    "user",
+                    "order_items"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "http://json-schema.org/draft-07/schema#",
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": [
+                        "array",
+                        "object",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "http://json-schema.org/draft-07/schema#",
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": [
+                        "array",
+                        "object",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "OrderResponse",
+  "type": "object",
+  "properties": {
+    "id": { 
+      "type": "integer" 
+    },
+    "total": {
+      "type": "string",
+      "example": "0.0"
+    },
+    "user": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "email": {
+           "type": "string",
+           "format": "email"
+        },
+        "name": {
+          "type": "string"
+        },
+        "address": {
+          "type": "string"
+        }
+      },
+      "required": ["id", "email", "name", "address"],
+      "additionalProperties": false
+    },
+    "order_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "quantity": {
+            "type": "integer"
+          },
+          "produc_name": { 
+            "type": "string"
+          },
+          "unit_price": {
+            "type": "string",
+            "example": "0.0"
+          },
+          "subtotal": {
+            "type": "string",
+            "example": "0.0"
+          }
+        },
+        "required": ["quantity", "produc_name", "unit_price", "subtotal"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": ["id", "total", "user", "order_items"]
+}

@@ -4,6 +4,7 @@ module ErrorHandler
   extend ActiveSupport::Concern
 
   ERROR_MAP = {
+    ActiveRecord::RecordNotFound => :not_found,
     ActiveRecord::RecordInvalid => :unprocessable_content,
     ActionController::ParameterMissing => :bad_request,
     Pagy::OverflowError => :pagination_errors,
