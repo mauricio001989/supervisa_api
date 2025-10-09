@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "example": "pastel"
+    },
+    "price": {
+      "type": "string",
+      "pattern": "^[0-9]+(\\.[0-9]{1,2})?$",
+      "example": "1000"
+    },
+    "stock": {
+      "type": "integer",
+      "example": 50
+    }
+  },
+  "required": ["name", "price", "stock"],
+  "additionalProperties": false
+}
